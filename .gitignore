@@ -8,3 +8,5 @@ chroma_db/
 webapp/node_modules/
 webapp/dist/
 data/chunks/
+eval/conversations/
+eval/memory/

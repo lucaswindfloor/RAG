@@ -35,6 +35,42 @@ def get_embedding_config() -> dict:
     }
 
 
+def get_search_config() -> dict:
+    return {
+        "api_key": os.getenv("SERPAPI_API_KEY", "").strip(),
+        "location": os.getenv("SEARCH_DEFAULT_LOCATION", "").strip().strip('"'),
+        "hl": os.getenv("SEARCH_DEFAULT_HL", "en").strip(),
+        "gl": os.getenv("SEARCH_DEFAULT_GL", "us").strip(),
+        "google_domain": os.getenv("SEARCH_GOOGLE_DOMAIN", "google.com").strip(),
+        "max_results": int(os.getenv("SEARCH_MAX_RESULTS", "5")),
+        "timeout_sec": int(os.getenv("SEARCH_TIMEOUT_SEC", "12")),
+        "retry_count": int(os.getenv("SEARCH_RETRY_COUNT", "2")),
+        "enable_ddg_fallback": os.getenv("SEARCH_ENABLE_DDG_FALLBACK", "true").lower() in ("true", "1", "yes"),
+    }
+
+
+def get_tool_flags() -> dict:
+    return {
+        "enable_search": os.getenv("TOOLS_ENABLE_SEARCH", "true").lower() in ("true", "1", "yes"),
+        "enable_weather": os.getenv("TOOLS_ENABLE_WEATHER", "true").lower() in ("true", "1", "yes"),
+        "enable_calculator": os.getenv("TOOLS_ENABLE_CALCULATOR", "true").lower() in ("true", "1", "yes"),
+        "enable_mysql": os.getenv("TOOLS_ENABLE_MYSQL", "false").lower() in ("true", "1", "yes"),
+    }
+
+
+def get_mysql_config() -> dict:
+    return {
+        "host": os.getenv("MYSQL_HOST", "127.0.0.1").strip(),
+        "port": int(os.getenv("MYSQL_PORT", "3306")),
+        "user": os.getenv("MYSQL_USER", "root").strip(),
+        "password": os.getenv("MYSQL_PASSWORD", ""),
+        "database": os.getenv("MYSQL_DATABASE", "").strip(),
+        "connect_timeout": int(os.getenv("MYSQL_CONNECT_TIMEOUT", "5")),
+        "read_timeout": int(os.getenv("MYSQL_READ_TIMEOUT", "10")),
+        "max_rows": int(os.getenv("MYSQL_MAX_ROWS", "50")),
+    }
+
+
 def get_collection_name() -> str:
     return os.getenv("CHROMA_COLLECTION", "kb")
 

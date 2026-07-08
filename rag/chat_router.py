@@ -7,6 +7,7 @@ from typing import Any
 from openai import OpenAI
 
 from rag.config import get_chat_config
+from rag.tool_router import detect_tool_plan
 
 
 GREETING_PATTERNS = (
@@ -119,6 +120,21 @@ def route_message(question: str, history: list[dict[str, Any]] | None = None) ->
                 "reason": "命中闲聊/寒暄规则",
                 "matched_rule": "greeting",
             }
+
+    tool_plan = detect_tool_plan(query, history=history)
+    if tool_plan:
+        return {
+            "mode": "tool_call",
+            "need_history": False,
+            "need_query_transform": False,
+            "confidence": 0.96,
+            "reason": tool_plan["reason"],
+            "matched_rule": tool_plan["matched_rule"],
+            "tool_plan": {
+                "tool_name": tool_plan["tool_name"],
+                "args": tool_plan["args"],
+            },
+        }
 
     if any(re.match(pattern, query, flags=re.IGNORECASE) for pattern in GENERAL_CHAT_PATTERNS):
         if not any(keyword in lowered for keyword in KNOWLEDGE_KEYWORDS):

@@ -12,6 +12,7 @@ from rag.memory_extractor import extract_memories
 from rag.memory_store import MemoryStore
 from rag.query_transform import transform_query
 from rag.retriever import VectorRetriever
+from rag.tool_executor import ToolExecutor, build_tool_answer
 
 
 GENERIC_QUERY_TERMS = {
@@ -213,6 +214,76 @@ def ask_question(
     )
     router = route_message(question, history=history)
     mode = router["mode"]
+
+    if mode == "tool_call":
+        tool_plan = router.get("tool_plan") or {}
+        tool_name = str(tool_plan.get("tool_name", "")).strip()
+        tool_args = tool_plan.get("args", {}) or {}
+        tool_executor = ToolExecutor()
+        tool_result = tool_executor.execute(tool_name=tool_name, args=tool_args)
+        result = {
+            "mode": "tool_call",
+            "answer": build_tool_answer(tool_result),
+            "answer_style": "brief",
+            "answer_composition": "tool_only",
+            "hybrid_used_sources": False,
+            "sources": [],
+            "retrieved_chunks": [],
+            "retrieval_query": question,
+            "query_transform": {
+                "original_question": question,
+                "retrieval_query": question,
+                "rewritten": False,
+                "used_history": False,
+                "history_messages": 0,
+                "reason": "tool_mode_no_rag",
+            },
+            "router": router,
+            "relevance_decision": "not_applicable",
+            "relevance_reason": "tool_call 分支未进行知识库检索",
+            "relevance_guard": "not_applicable",
+            "context_plan": {
+                "policy": "tool_call",
+                "question_type": "tool",
+                "used_session_summary": False,
+                "session_summary": "",
+                "selected_history_ids": [],
+                "dropped_history_ids": [],
+                "selected_chunk_ids": [],
+                "dropped_chunk_ids": [],
+                "selected_chunk_titles": [],
+                "candidate_chunk_count": 0,
+                "selected_chunk_count": 0,
+                "final_prompt_k": 0,
+                "history_budget_chars": 0,
+                "retrieval_budget_chars": 0,
+            },
+            "tool_result": tool_result,
+            "tool_name": tool_name,
+            "tool_success": bool(tool_result.get("success")),
+        }
+        written_memory = memory_store.write(
+            session_id=resolved_session_id,
+            entries=extract_memories(
+                question=question,
+                result=result,
+                retrieval_query=result.get("retrieval_query"),
+                store=memory_store,
+                current_turn=current_turn,
+            ),
+        )
+        result["memory"] = memory_store.build_bundle(
+            recalled=recalled_memory["entries"],
+            written=written_memory,
+        )
+        result["session"] = log_chat_turn(
+            session_id=resolved_session_id,
+            question=question,
+            history=history,
+            top_k=resolved_final_prompt_k,
+            result=result,
+        )
+        return result
 
     if mode == "chat":
         context_result = context_manager.prepare(

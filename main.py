@@ -23,9 +23,22 @@ def run_ingest(args: argparse.Namespace) -> None:
 def run_ask(args: argparse.Namespace) -> None:
     result = ask_question(args.question, top_k=args.top_k)
     hits = result["retrieved_chunks"]
+    print(f"=== Mode ===\n{result.get('mode', 'unknown')}")
+
+    if result.get("mode") == "tool_call":
+        tool_result = result.get("tool_result", {}) or {}
+        print("=== Tool ===")
+        print(f"name: {result.get('tool_name', tool_result.get('tool_name', ''))}")
+        print(f"success: {tool_result.get('success', False)}")
+        print("=== Answer ===")
+        print(result["answer"])
+        return
 
     if not hits:
         print("未检索到任何上下文。")
+        if result.get("answer"):
+            print("=== Answer ===")
+            print(result["answer"])
         return
 
     print("=== Retrieved Chunks ===")
