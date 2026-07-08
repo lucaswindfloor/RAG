@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-07-08T16:40:28",
+  "session_id": "session_20260708_164028_dfa09417",
+  "log_file": "E:\\download\\RAG2\\RAG2\\eval\\conversations\\session_20260708_164028_dfa09417.jsonl",
+  "summary_file": "E:\\download\\RAG2\\RAG2\\eval\\conversations\\session_20260708_164028_dfa09417.summary.json",
+  "total_turns": 1,
+  "rewritten_turns": 0,
+  "rewrite_rate": 0.0,
+  "empty_hit_turns": 0,
+  "avg_retrieved_chunk_count": 13.0,
+  "by_mode": {
+    "rag_global": 1
+  },
+  "recent_questions": [
+    "我想学智能体，你有什么建议"
+  ],
+  "recent_retrieval_queries": [
+    "我想学智能体，你有什么建议"
+  ]
+}

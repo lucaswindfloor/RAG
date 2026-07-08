@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-07-08T17:21:57",
+  "session_id": "session_20260708_165816_2126a332",
+  "log_file": "E:\\download\\RAG2\\RAG2\\eval\\conversations\\session_20260708_165816_2126a332.jsonl",
+  "summary_file": "E:\\download\\RAG2\\RAG2\\eval\\conversations\\session_20260708_165816_2126a332.summary.json",
+  "transcript_file": "E:\\download\\RAG2\\RAG2\\eval\\conversations\\session_20260708_165816_2126a332.transcript.md",
+  "total_turns": 8,
+  "rewritten_turns": 2,
+  "rewrite_rate": 0.25,
+  "empty_hit_turns": 3,
+  "avg_retrieved_chunk_count": 5.0,
+  "by_mode": {
+    "chat": 3,
+    "rag_global": 5
+  },
+  "fallback_turns": 0,
+  "recent_questions": [
+    "cursor怎么收费",
+    "帮我总结一下刚才说的重点",
+    "你怎么看智能体这个方向",
+    "系统、详细地讲解cursor的使用",
+    "系统、详细地讲解 cursor 的使用"
+  ],
+  "recent_retrieval_queries": [
+    "Cursor 怎么收费",
+    "帮我总结一下刚才说的重点",
+    "你怎么看智能体这个方向",
+    "系统、详细地讲解cursor的使用",
+    "系统、详细地讲解 cursor 的使用"
+  ]
+}

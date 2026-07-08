@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-07-08T16:41:24",
+  "session_id": "session_20260708_164030_02b51088",
+  "log_file": "E:\\download\\RAG2\\RAG2\\eval\\conversations\\session_20260708_164030_02b51088.jsonl",
+  "summary_file": "E:\\download\\RAG2\\RAG2\\eval\\conversations\\session_20260708_164030_02b51088.summary.json",
+  "total_turns": 2,
+  "rewritten_turns": 0,
+  "rewrite_rate": 0.0,
+  "empty_hit_turns": 0,
+  "avg_retrieved_chunk_count": 13.0,
+  "by_mode": {
+    "rag_global": 2
+  },
+  "recent_questions": [
+    "我想学智能体，你有什么建议",
+    "cursor有哪些模式？"
+  ],
+  "recent_retrieval_queries": [
+    "我想学智能体，你有什么建议",
+    "cursor有哪些模式？"
+  ]
+}

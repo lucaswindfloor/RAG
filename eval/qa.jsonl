@@ -1,0 +1,12 @@
+{"question":"当前最小版本支持哪些能力？","expected_answer":"支持读取 md/txt、固定切块、写入 Chroma、Top-K 检索和基于上下文回答。"}
+{"question":"为什么要把 embedding provider 和 chat provider 分开配置？","expected_answer":"为了避免强耦合，便于分别替换和排查问题。"}
+{"question":"这个最小系统现在推荐先使用什么向量库？","expected_answer":"先使用 Chroma 作为本地向量库。"}
+{"question":"Cursor Pro 版每月多少钱？","expected_answer":"每月 20 美元"}
+{"question":"Windsurf IDE 有什么特点？","expected_answer":"AI Flow 动态思维画布、实时差分评估、本地优先 AI"}
+{"question":"Cursor 有哪些对话模式？","expected_answer":"Agent 模式、Ask 模式、Manual 模式、Background 模式"}
+{"question":"怎么给 Cursor 设置中文界面？","expected_answer":"安装中文(简体) Language Pack，然后 Configure Display Language 选择中文（简体）"}
+{"question":"Cursor Rules 有哪些规则应用方式？","expected_answer":"Always、Manual、Agent、Autoattached"}
+{"question":"初学者推荐优先掌握哪些快捷键？","expected_answer":"Tab、Ctrl/Cmd + K、Ctrl/Cmd + L"}
+{"question":"Cursor 免费版有什么限制？","expected_answer":"仅能使用基础模型；每月 50 次慢速高级请求；无无限补全、无 Max 模式"}
+{"question":"GitHub Copilot 和 Cursor 哪个好？","expected_answer":"GitHub Copilot 代码补全能力强但对代码库理解有限；Cursor AI 编程能力强，接入新模型快，适合专业开发"}
+{"question":"Cursor 支持哪些模型？","expected_answer":"deepseek、gpt、claude、gemini 等"}

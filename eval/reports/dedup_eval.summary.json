@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-07-06T22:00:02",
+  "eval_file": "D:\\PythonProject\\PythonProject\\RAG system\\eval\\qa.jsonl",
+  "report_file": "D:\\PythonProject\\PythonProject\\RAG system\\eval\\reports\\dedup_eval.jsonl",
+  "total": 3,
+  "expected_hit_count": 1,
+  "expected_hit_rate": 0.3333,
+  "avg_source_count": 2.0,
+  "avg_retrieved_chunk_count": 2.0,
+  "failed_questions": [
+    "当前最小版本支持哪些能力？",
+    "为什么要把 embedding provider 和 chat provider 分开配置？"
+  ]
+}

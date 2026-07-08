@@ -1,0 +1,33 @@
+{
+  "schema_version": "chunk_manifest.v1",
+  "total_chunks": 11,
+  "avg_char_count": 625.0,
+  "avg_token_count": 267.45,
+  "with_summary": 11,
+  "without_summary": 0,
+  "with_questions": 11,
+  "without_questions": 0,
+  "flagged_chunks": 0,
+  "too_short_chunks": 0,
+  "too_long_chunks": 0,
+  "title_only_chunks": 0,
+  "too_short_ratio": 0.0,
+  "too_long_ratio": 0.0,
+  "title_only_ratio": 0.0,
+  "without_summary_ratio": 0.0,
+  "without_questions_ratio": 0.0,
+  "flagged_ratio": 0.0,
+  "by_type": {
+    "text": 7,
+    "table": 4
+  },
+  "by_strategy": {
+    "semantic": 11
+  },
+  "doc_id": "f279380030482b3a8532a3ab66e4d7c4d619b452f2af5367325a853e970c8760",
+  "title": "Cursor 保姆级使用指南要点整理-1783411922620_20260708_134038_semantic.md",
+  "source": "E:\\download\\RAG2\\RAG2\\data\\chunks\\Cursor 保姆级使用指南要点整理-1783411922620_20260708_134038_semantic.md",
+  "source_rel": "data\\chunks\\Cursor 保姆级使用指南要点整理-1783411922620_20260708_134038_semantic.md",
+  "ingest_run_id": "20260708_141131",
+  "manifest_file": "data\\manifest\\by_doc\\Cursor_-1783411922620_20260708_134038_semantic__f2793800\\manifest_20260708_141131.jsonl"
+}

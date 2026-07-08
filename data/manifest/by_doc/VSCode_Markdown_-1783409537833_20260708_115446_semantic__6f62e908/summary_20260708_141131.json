@@ -1,0 +1,32 @@
+{
+  "schema_version": "chunk_manifest.v1",
+  "total_chunks": 7,
+  "avg_char_count": 595.43,
+  "avg_token_count": 278.29,
+  "with_summary": 7,
+  "without_summary": 0,
+  "with_questions": 7,
+  "without_questions": 0,
+  "flagged_chunks": 2,
+  "too_short_chunks": 0,
+  "too_long_chunks": 0,
+  "title_only_chunks": 0,
+  "too_short_ratio": 0.0,
+  "too_long_ratio": 0.0,
+  "title_only_ratio": 0.0,
+  "without_summary_ratio": 0.0,
+  "without_questions_ratio": 0.0,
+  "flagged_ratio": 0.2857,
+  "by_type": {
+    "text": 7
+  },
+  "by_strategy": {
+    "semantic": 7
+  },
+  "doc_id": "6f62e908e502b2893771c671a30ace35c6ab9de1b6869e022884fb8b5fd17f6c",
+  "title": "VSCode 使用 Markdown 的详细指南-1783409537833_20260708_115446_semantic.md",
+  "source": "E:\\download\\RAG2\\RAG2\\data\\chunks\\VSCode 使用 Markdown 的详细指南-1783409537833_20260708_115446_semantic.md",
+  "source_rel": "data\\chunks\\VSCode 使用 Markdown 的详细指南-1783409537833_20260708_115446_semantic.md",
+  "ingest_run_id": "20260708_141131",
+  "manifest_file": "data\\manifest\\by_doc\\VSCode_Markdown_-1783409537833_20260708_115446_semantic__6f62e908\\manifest_20260708_141131.jsonl"
+}
